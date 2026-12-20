@@ -16,7 +16,6 @@ export function AvaliacaoForm({ alunoId, hoje }: { alunoId: string; hoje: string
         <label className="lbl">Data<input className="input" type="date" name="data" defaultValue={hoje} max={hoje} required /></label>
         <label className="lbl">Peso (kg)<input className="input" name="peso" inputMode="decimal" required /></label>
         <label className="lbl">Gordura (%)<input className="input" name="gordura" inputMode="decimal" required /></label>
-        <label className="lbl">Cintura (cm)<input className="input" name="cintura" inputMode="decimal" required /></label>
         <div style={{ marginBottom: 12 }}><SubmitButton>Registrar</SubmitButton></div>
       </div>
     </form>

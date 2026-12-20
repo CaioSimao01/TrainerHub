@@ -21,20 +21,19 @@ export default async function Painel() {
 
   return (
     <>
-      <section className="hero">
-        <div className="htop">
-          <div>
-            <h1>{saudacao}! <i>Bora treinar.</i></h1>
-            <p className="mut" style={{ margin: "6px 0 0" }}>{DIAS[dow]}, {fdata(hoje)}</p>
-          </div>
-          <Link className="btn cta" href="/alunos/novo">+ Novo aluno</Link>
+      <header className="dash-heading">
+        <div>
+          <span className="dash-eyebrow">SEU RESUMO</span>
+          <h1>{saudacao}, <span>Bora treinar.</span></h1>
+          <p className="mut">{DIAS[dow]}, {fdata(hoje)} <span className="date-dot">·</span> Aqui está o resumo do seu dia.</p>
         </div>
-        <div className="stats">
-          <div className="stat"><div><b>{doDia.length}</b><small>atendimentos hoje</small></div></div>
-          <div className="stat"><Ring fracao={comMens.length ? pagos / comMens.length : 0} /><div><b>{pagos}/{comMens.length}</b><small>mensalidades pagas em {fmes(mes)}</small></div></div>
-          <div className="stat"><div><b>{alunos.length}</b><small>alunos ativos</small></div></div>
-          <div className="stat"><div><b style={{ color: "var(--coral)" }}>{alerta.length}</b><small>alunos com restrições</small></div></div>
-        </div>
+        <Link className="btn cta" href="/alunos/novo"><span aria-hidden="true">＋</span> Novo aluno</Link>
+      </header>
+      <section className="dash-stats" aria-label="Resumo da carteira">
+        <div className="stat"><div><b>{doDia.length}</b><small>atendimentos hoje</small></div></div>
+        <div className="stat"><Ring fracao={comMens.length ? pagos / comMens.length : 0} size={54} stroke={6} /><div><b>{pagos}<span className="metric-total">/{comMens.length}</span></b><small>mensalidades pagas em {fmes(mes)}</small></div></div>
+        <div className="stat"><div><b>{alunos.length}</b><small>alunos ativos</small></div></div>
+        <div className="stat"><div><b className="metric-alert">{alerta.length}</b><small>alunos com restrições</small></div></div>
       </section>
 
       {alunos.length === 0 ? (

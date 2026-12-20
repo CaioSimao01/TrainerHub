@@ -80,18 +80,18 @@ export async function salvarFicha(alunoId: string, nome: string, exercicios: Exe
 export async function registrarAvaliacao(_: EstadoForm, form: FormData): Promise<EstadoForm> {
   const supabase = await createClient();
   const alunoId = txt(form, "aluno_id");
-  const peso = dec(txt(form, "peso")), gordura = dec(txt(form, "gordura")), cintura = dec(txt(form, "cintura"));
+  const peso = dec(txt(form, "peso")), gordura = dec(txt(form, "gordura"));
   const data = txt(form, "data") || agoraSP().hoje;
-  if ([peso, gordura, cintura].some((v) => !Number.isFinite(v) || v <= 0))
-    return { erro: "Preencha peso, gordura e cintura com números (ex.: 64,5)." };
+  if ([peso, gordura].some((v) => !Number.isFinite(v) || v <= 0))
+    return { erro: "Preencha peso e gordura com valores maiores que zero." };
   if (gordura >= 100) return { erro: "O percentual de gordura deve ser menor que 100." };
 
-  const { error } = await supabase.from("avaliacoes").insert({ aluno_id: alunoId, data, peso, gordura, cintura });
+  const { error } = await supabase.from("avaliacoes").insert({ aluno_id: alunoId, data, peso, gordura });
   if (error) return { erro: error.message };
   const f = (v: number) => v.toLocaleString("pt-BR");
   await supabase.from("historico").insert({
     aluno_id: alunoId,
-    descricao: `Avaliação física registrada: ${f(peso)} kg, ${f(gordura)}% de gordura, cintura ${f(cintura)} cm.`,
+    descricao: `Avaliação física registrada: ${f(peso)} kg, ${f(gordura)}% de gordura.`,
   });
   revalidatePath(`/alunos/${alunoId}`);
   return { ok: "Avaliação registrada." };
@@ -137,17 +137,17 @@ export async function carregarExemplo() {
       restricoes: "Evitar saltos e pliometria por enquanto", observacoes: "Prefere mensagens por WhatsApp.",
       horarios: "Seg 06:30, Qua 06:30, Sex 06:30", ficha: "Treino A – Inferiores",
       ex: [["Agachamento livre", "4", "8-10", "40 kg"], ["Leg press 45°", "4", "12", "120 kg"], ["Cadeira extensora", "3", "15", "35 kg"], ["Elevação pélvica", "4", "10", "60 kg"]],
-      av: [[62.8, 27, 76], [63.5, 25.5, 74], [64, 24, 72]] },
+      av: [[62.8, 27], [63.5, 25.5], [64, 24]] },
     { nome: "Carlos Henrique Lima (exemplo)", modalidade: "Presencial", mensalidade: 320, dia_vencimento: 10, objetivo: "Emagrecimento e condicionamento",
       preferencias: "Prefere circuito", lesoes: "Lombalgia recorrente", restricoes: "Sem levantamento terra pesado; priorizar core",
       observacoes: "Medir pressão antes do treino.", horarios: "Ter 18:00, Qui 18:00", ficha: "Treino Circuito",
       ex: [["Remada baixa", "3", "12", "45 kg"], ["Prancha frontal", "3", "40 s", "—"], ["Bicicleta ergométrica", "1", "15 min", "moderado"]],
-      av: [[96.5, 32, 105], [94, 30.5, 103], [92, 29, 101]] },
+      av: [[96.5, 32], [94, 30.5], [92, 29]] },
     { nome: "Juliana Rocha (exemplo)", modalidade: "Online", mensalidade: 180, dia_vencimento: 15, objetivo: "Preparação para corrida de 10 km",
       preferencias: "Treina em casa com elásticos e kettlebell", lesoes: "", restricoes: "", observacoes: "Envia vídeos da execução aos domingos.",
       horarios: "Sáb 09:00", ficha: "Força para corrida",
       ex: [["Afundo búlgaro", "3", "10 cada", "kettlebell 12 kg"], ["Ponte unilateral", "3", "12", "—"], ["Panturrilha em pé", "4", "15", "—"]],
-      av: [[59.8, 24, 69], [58.8, 22.5, 67], [58, 21, 66]] },
+      av: [[59.8, 24], [58.8, 22.5], [58, 21]] },
   ];
 
   for (const e of exemplos) {
@@ -162,7 +162,7 @@ export async function carregarExemplo() {
       p_aluno: a.id, p_nome: e.ficha, p_nota: "ficha de exemplo",
       p_exercicios: e.ex.map(([nome, series, repeticoes, carga]) => ({ nome, series, repeticoes, carga })),
     });
-    await supabase.from("avaliacoes").insert(e.av.map(([peso, gordura, cintura], i) => ({ aluno_id: a.id, data: dia([-90, -45, -5][i]), peso, gordura, cintura })));
+    await supabase.from("avaliacoes").insert(e.av.map(([peso, gordura], i) => ({ aluno_id: a.id, data: dia([-90, -45, -5][i]), peso, gordura })));
   }
   revalidatePath("/", "layout");
 }

@@ -69,8 +69,7 @@ create table if not exists public.avaliacoes (
   aluno_id uuid not null references public.alunos (id) on delete cascade,
   data date not null default current_date,
   peso numeric(5,1) not null check (peso > 0),
-  gordura numeric(4,1) not null check (gordura >= 0 and gordura < 100),
-  cintura numeric(5,1) not null check (cintura > 0)
+  gordura numeric(4,1) not null check (gordura >= 0 and gordura < 100)
 );
 
 create table if not exists public.mensalidades (

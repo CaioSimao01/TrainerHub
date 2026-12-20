@@ -47,7 +47,6 @@ export interface Avaliacao {
   data: string;
   peso: number;
   gordura: number;
-  cintura: number;
 }
 
 export interface Mensalidade {

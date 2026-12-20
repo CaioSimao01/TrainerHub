@@ -133,10 +133,10 @@ export default async function AlunoPage({ params, searchParams }: { params: Prom
               </div>
               {avs.length > 0 && (
                 <table className="t">
-                  <thead><tr><th>Data</th><th className="num">Peso (kg)</th><th className="num">Gordura (%)</th><th className="num">Cintura (cm)</th></tr></thead>
+                  <thead><tr><th>Data</th><th className="num">Peso (kg)</th><th className="num">Gordura (%)</th></tr></thead>
                   <tbody>
                     {[...avs].reverse().map((v) => (
-                      <tr key={v.id}><td>{fdata(v.data)}</td><td className="num">{dec(v.peso)}</td><td className="num">{dec(v.gordura)}</td><td className="num">{dec(v.cintura)}</td></tr>
+                      <tr key={v.id}><td>{fdata(v.data)}</td><td className="num">{dec(v.peso)}</td><td className="num">{dec(v.gordura)}</td></tr>
                     ))}
                   </tbody>
                 </table>
