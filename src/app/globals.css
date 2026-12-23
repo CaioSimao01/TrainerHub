@@ -264,3 +264,15 @@ main.main { max-width: 1380px; padding: clamp(22px, 3.3vw, 46px); }
   .hero { padding: 22px; }
   .card { padding: 18px; }
 }
+
+/* ajustes mobile */
+@media (max-width: 760px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  main.main { min-width: 0; width: 100%; box-sizing: border-box; }
+  .mhead { min-width: 0; gap: 8px; }
+  .mhead > span { min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mhead button, .mhead .tbtn { flex: none; }
+  .stat, .stat > div { min-width: 0; }
+  .stat small { overflow-wrap: anywhere; }
+  .stat b { font-size: 32px; }
+}
